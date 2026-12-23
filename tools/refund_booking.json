@@ -1,0 +1,29 @@
+{
+  "name": "refund_booking",
+  "description": "Use this only when the caller has declined all alternative flights and clearly says yes to a full refund. Never use it together with rebook_flight.",
+  "pre_call_message": "Understood. I am raising your refund now.",
+  "parameters": {
+    "type": "object",
+    "properties": {
+      "pnr": {
+        "type": "string",
+        "description": "Same PNR as in get_booking."
+      }
+    },
+    "required": [
+      "pnr"
+    ]
+  },
+  "key": "custom_task",
+  "value": {
+    "method": "POST",
+    "param": {
+      "pnr": "%(pnr)s"
+    },
+    "url": "https://api-production-ace1b4c4.up.railway.app/v1/airline/refund",
+    "api_token": "Bearer <PASTE_CLASS_KEY_HERE>",
+    "headers": {
+      "Content-Type": "application/json"
+    }
+  }
+}

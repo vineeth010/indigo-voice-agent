@@ -1,0 +1,27 @@
+{
+  "name": "get_alternative_flights",
+  "description": "Use this right after get_booking succeeds and shows the flight is cancelled, to find other flights. Offer only options with free seats, then let the caller choose.",
+  "pre_call_message": "Let me look for other flights for you.",
+  "parameters": {
+    "type": "object",
+    "properties": {
+      "pnr": {
+        "type": "string",
+        "description": "Same PNR as in get_booking."
+      }
+    },
+    "required": [
+      "pnr"
+    ]
+  },
+  "key": "custom_task",
+  "value": {
+    "method": "GET",
+    "param": {
+      "pnr": "%(pnr)s"
+    },
+    "url": "https://api-production-ace1b4c4.up.railway.app/v1/airline/alternatives",
+    "api_token": "Bearer <PASTE_CLASS_KEY_HERE>",
+    "headers": {}
+  }
+}

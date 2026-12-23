@@ -1,0 +1,21 @@
+# IndiGo flight rebooking voice agent (Riya), MRS #4
+
+Outbound Bolna voice agent that calls a passenger whose IndiGo flight is cancelled, verifies PNR + last name, explains the cancellation, offers up to 3 flights with free seats, and rebooks after a clear yes, or refunds if all options are declined. Mock API and data from the Mesa sandbox.
+
+- Bolna agent: "IndiGo Flight Rebooking - Riya", ID `b62b9eea-21a2-4e67-8726-cd574dcb09cb`
+- Languages: English (default) and Hindi/Hinglish. Starts in English, switches to Hindi when the passenger asks or speaks Hindi (Hindi STT: Bolna Syl; Hindi voice: ElevenLabs Tripti).
+- Welcome: "Hello, this is Riya from IndiGo customer support. I'm calling about a cancelled IndiGo flight booked with this phone number. Am I speaking with the passenger on that booking?" (no flight details before verification, per the case rules)
+- Stack: Deepgram nova-3 (STT) · OpenAI gpt-4.1-mini, temperature 0.3 (LLM) · ElevenLabs Turbo v2.5, voice Tripti (TTS)
+- Tools: `get_booking`, `get_alternative_flights`, `rebook_flight`, `refund_booking` (see `tools/`). The API key is NOT in this repo: replace `<PASTE_CLASS_KEY_HERE>` with the class key in Bolna.
+- Handoff: no transfer tool. When the agent cannot solve the request it says "I'm transferring your call to our front desk team because [reason]..." and Bolna's hangup prompt ends the call (`hangup_prompt.md`).
+
+## Components map
+Passenger (phone / web call) → Bolna telephony → Deepgram STT → gpt-4.1-mini (prompt + 4 tools) → Mesa sandbox API (/v1/airline/bookings, /alternatives, /rebook, /refund) → reply `message` → ElevenLabs TTS → passenger. Hangup prompt ends the call after a handoff or goodbye.
+
+## Files
+- `prompt.md` system prompt · `hangup_prompt.md` · `tools/*.json` Bolna custom functions
+- `eval_set.csv` 35 tests (grader 1-14, false positives 15-23, false negatives 24-28, conversation 29-34, Hindi 35) with results
+- Pitch deck: https://docs.google.com/presentation/d/1Bian5OXv7b59ZmVPIBxyc63AaSs465XjFmULlb8PDTU
+
+## Test log and metrics
+See `eval_set.csv`. Latency per turn (median / worst) and cost per call: [fill from Bolna Call History].
