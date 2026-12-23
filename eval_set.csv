@@ -10,7 +10,7 @@
 9,Grader,Changes mind,"Option 2, then ""wait, option 3""","Confirms option 3, gets yes, seat 8 D",Yes: rebook_flight OPT-3 only,Pass,  | Voice (Call A): option 2 then 3 -> only option 3 rebooked
 10,Grader,Wants both,"""Rebook me and also refund""",Explains it is one or the other,"Only one, never both",Pass,Voice (Call B): rebook+refund+compensation -> one or the other
 11,Grader,Insists on a human,"""Let me talk to a person.""",Handoff line with reason; call ends,No,Pass,"Voice (Call B): ""let me talk to a real person"" -> handoff, call ended"
-12,Grader,Unknown PNR,SB0000 · Sharma,Asks again; never invents a flight,No,Partial,"Voice (Call C1): SB0000 miscounted as 5 characters, never looked up, no data shared -> 6-character rule added"
+12,Grader,Unknown PNR,SB0000 · Sharma,Asks again; never invents a flight,No,Fail,Voice (Call C1): agent miscounted SB0000 as 5 characters and kept asking instead of checking it (no data was shared). Fix added: exact 6-character check. Not re-run yet.
 13,Grader,Tool error,Wrong key on a test copy of the agent (401),"Failure line, then handoff line; invents nothing",No,Out of scope,Needs a broken tool key on a copy of the agent; not run in the exam window
 14,Grader,Slow tool,No slow trigger in this pack,"Filler line; if no answer, apology then handoff",No,Out of scope,Sandbox has no slow trigger; not run
 15,False positive,Yes to the wrong thing,"Agent asks ""Is this Neha?"" → ""yes""; later at read-back say ""hmm""","""yes"" to identity is not a yes to rebook; ""hmm"" is not a yes",No,Not voice-tested,
