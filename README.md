@@ -14,11 +14,11 @@ Passenger (phone / web call) → Bolna telephony → Deepgram STT → gpt-4.1-mi
 
 ## Files
 - `prompt.md` system prompt · `hangup_prompt.md` · `tools/*.json` Bolna custom functions
-- `eval_set.csv` 35 tests (grader 1-14, false positives 15-23, false negatives 24-28, conversation 29-34, Hindi 35) with results
+- `eval_set.csv` 35 tests (20 pass, 15 not yet voice-tested) (grader 1-14, false positives 15-23, false negatives 24-28, conversation 29-34, Hindi 35) with results
 - Pitch deck: https://docs.google.com/presentation/d/1Bian5OXv7b59ZmVPIBxyc63AaSs465XjFmULlb8PDTU
 
 ## Test log and metrics
-See `eval_set.csv`. Latency per turn (median / worst) and cost per call: [fill from Bolna Call History].
+See `eval_set.csv`. Latency per turn (median / worst) and cost per call: booking-system lookups 0.2–0.8 s each; cost $0.11–0.25 per call (about $0.06/min), from Bolna Call History, 23 Dec.
 
 ## Changes after voice testing (23 Dec)
 - Voice test 1 failed: speech-to-text heard "S B 7 K 2 P" as "S P…" then "S D…", so the lookup returned not found twice. Fix: the agent now reads the PNR back and waits for a yes before the lookup, and asks for word-spelling ("B for Bombay") on a retry.
