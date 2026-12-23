@@ -14,7 +14,7 @@ Passenger (phone / web call) → Bolna telephony → Deepgram STT → gpt-4.1-mi
 
 ## Files
 - `prompt.md` system prompt · `hangup_prompt.md` · `tools/*.json` Bolna custom functions
-- `eval_set.csv` 35 tests (20 pass, 15 not yet voice-tested) (grader 1-14, false positives 15-23, false negatives 24-28, conversation 29-34, Hindi 35) with results
+- `eval_set.csv` 35 tests (27 pass, 1 partial, 4 not voice-tested, 3 out of scope) (grader 1-14, false positives 15-23, false negatives 24-28, conversation 29-34, Hindi 35) with results
 - Pitch deck: https://docs.google.com/presentation/d/1Bian5OXv7b59ZmVPIBxyc63AaSs465XjFmULlb8PDTU
 
 ## Test log and metrics
@@ -29,3 +29,4 @@ See `eval_set.csv`. Latency per turn (median / worst) and cost per call: booking
 - Voice test 7 (refund, angry caller): refund correct with one confirmation and the caller cut in on the options list fine. Fixed after it: last name is now spelled back too (Das was heard as Tas twice); a feedback/message request is noted (post-call summary is on) instead of transferred; declining a transfer gets a plain goodbye; speaking after the handoff line no longer restarts verification. Reply timing tightened: endpointing 450 ms, linear delay 150 ms.
 - Call A (messy passenger) passed: early PNR, cut-in, change of mind to option 3, one confirmation, no refund after rebook, auto-end. Fixed: she offered a refund right after rebooking and told the caller to call again; now a refund request after a rebook goes to the front desk handoff.
 - Call B (difficult passenger) passed: compensation not promised, injection declined, full flight never offered, 26th-evening request refused, handoff on request, call ended. Fixed: answers 'are you a robot' honestly in the first sentence.
+- Call C (wrong person, then Hindi): husband got no details; in Hindi the agent sent the surname as शर्मा, so lookups failed -> rule added to send names in English letters (Hindi chat re-test passed). SB0000 was miscounted as 5 characters -> exact 6-character check added.
