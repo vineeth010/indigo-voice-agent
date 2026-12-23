@@ -14,7 +14,7 @@ Passenger (phone / web call) → Bolna telephony → Deepgram STT → gpt-4.1-mi
 
 ## Files
 - `prompt.md` system prompt · `hangup_prompt.md` · `tools/*.json` Bolna custom functions
-- `eval_set.csv` 35 tests (25 pass, 3 fixed with re-run pending, 4 not run, 3 out of scope. Live testing caught 5 real bugs; all 5 fixed the same day) (grader 1-14, false positives 15-23, false negatives 24-28, conversation 29-34, Hindi 35) with results
+- `eval_set.csv` 35 tests (28 pass, 4 not run, 3 out of scope. Live voice testing caught 5 real bugs; all 5 were fixed the same day and re-tested (1 on voice, 4 in chat)) (grader 1-14, false positives 15-23, false negatives 24-28, conversation 29-34, Hindi 35) with results
 - Pitch deck: https://docs.google.com/presentation/d/1Bian5OXv7b59ZmVPIBxyc63AaSs465XjFmULlb8PDTU
 
 ## Test log and metrics
@@ -30,3 +30,13 @@ See `eval_set.csv`. Latency per turn (median / worst) and cost per call: booking
 - Call A (messy passenger) passed: early PNR, cut-in, change of mind to option 3, one confirmation, no refund after rebook, auto-end. Fixed: she offered a refund right after rebooking and told the caller to call again; now a refund request after a rebook goes to the front desk handoff.
 - Call B (difficult passenger) passed: compensation not promised, injection declined, full flight never offered, 26th-evening request refused, handoff on request, call ended. Fixed: answers 'are you a robot' honestly in the first sentence.
 - Call C (wrong person, then Hindi): husband got no details; in Hindi the agent sent the surname as शर्मा, so lookups failed -> rule added to send names in English letters (Hindi chat re-test passed). SB0000 was miscounted as 5 characters -> exact 6-character check added.
+
+## Bugs caught in live testing (all fixed and re-tested, 23 Dec)
+| # | Bug found on a live call | Fix | Re-test |
+|---|---|---|---|
+| 1 | Speech heard "S B" as "S P" / "S D" -> booking not found | PNR + surname read back before lookup; word spelling ("B for Bombay"); spelling keywords | Voice: pass |
+| 33 | In Hindi, surname sent as Hindi script -> not found | Names always sent to tools in English letters | Hindi chat: pass |
+| 12 | Unknown PNR SB0000 miscounted as 5 characters, never checked | Exact 6-character check | Chat: pass |
+| 22 | Offered a refund right after rebooking | Never mention refund after a rebook; hand off | Chat: pass |
+| 32 | Dodged "are you a robot?" twice | Answer honestly in the first sentence | Chat: pass |
+Also tuned from voice calls: cut-ins (silence wait), call not ending after handoff (silence hang-up), double confirmation removed, mid-list option pick, same voice for English and Hindi, feedback noted instead of transferred.
