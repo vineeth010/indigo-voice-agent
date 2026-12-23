@@ -25,3 +25,4 @@ See `eval_set.csv`. Latency per turn (median / worst) and cost per call: [fill f
 - The agent cut in while the caller was spelling: endpointing raised from 200 ms to 600 ms.
 - The call did not end by itself after the handoff line: hang-up on silence cut from 15 s to 8 s as a backup to the prompt-based hang-up (online check now at 5 s).
 - Transcriber keywords added: PNR, IndiGo, Bombay, Delhi, Pune, Bravo, Papa, Delta (generic spelling words, not the demo PNRs).
+- Voice test 1 passed after the fixes (PNR heard right, auto-hang-up about 3 s after goodbye). Follow-ups: one confirmation only before rebook or refund; the caller can pick an option mid-list (prompt rule plus interruption after 1 word, was 2); English and Hindi now use the same voice (Tripti - Calm and Clear) so a language switch doesn't change the voice.
