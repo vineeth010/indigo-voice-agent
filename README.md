@@ -14,7 +14,7 @@ Passenger (phone / web call) → Bolna telephony → Deepgram STT → gpt-4.1-mi
 
 ## Files
 - `prompt.md` system prompt · `hangup_prompt.md` · `tools/*.json` Bolna custom functions
-- `eval_set.csv` 35 tests (27 pass, 1 fail, 4 not run, 3 out of scope) (grader 1-14, false positives 15-23, false negatives 24-28, conversation 29-34, Hindi 35) with results
+- `eval_set.csv` 35 tests (24 pass, 4 fail (fixes added after), 4 not run, 3 out of scope; results recorded as they happened on the voice run) (grader 1-14, false positives 15-23, false negatives 24-28, conversation 29-34, Hindi 35) with results
 - Pitch deck: https://docs.google.com/presentation/d/1Bian5OXv7b59ZmVPIBxyc63AaSs465XjFmULlb8PDTU
 
 ## Test log and metrics
