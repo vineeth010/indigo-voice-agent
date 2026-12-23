@@ -19,3 +19,9 @@ Passenger (phone / web call) → Bolna telephony → Deepgram STT → gpt-4.1-mi
 
 ## Test log and metrics
 See `eval_set.csv`. Latency per turn (median / worst) and cost per call: [fill from Bolna Call History].
+
+## Changes after voice testing (23 Dec)
+- Voice test 1 failed: speech-to-text heard "S B 7 K 2 P" as "S P…" then "S D…", so the lookup returned not found twice. Fix: the agent now reads the PNR back and waits for a yes before the lookup, and asks for word-spelling ("B for Bombay") on a retry.
+- The agent cut in while the caller was spelling: endpointing raised from 200 ms to 600 ms.
+- The call did not end by itself after the handoff line: hang-up on silence cut from 15 s to 8 s as a backup to the prompt-based hang-up (online check now at 5 s).
+- Transcriber keywords added: PNR, IndiGo, Bombay, Delhi, Pune, Bravo, Papa, Delta (generic spelling words, not the demo PNRs).
